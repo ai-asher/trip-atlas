@@ -5,7 +5,7 @@
 <meta name="theme-color" content="#060b15"><meta name="description" content="转动旅行地球，抽出你的下一站。">
 <link rel="icon" type="image/png" href="assets/orbit.png">
 <title>下一站去哪？ · Trip Atlas</title>
-<link rel="stylesheet" href="atlas.css?v=discovery5"><link rel="preload" as="image" href="assets/earth-atmosphere.webp"><link rel="preload" as="image" href="assets/earth.jpg">
+<link rel="stylesheet" href="atlas.css?v=quiet-pins6"><link rel="preload" as="image" href="assets/earth-atmosphere.webp"><link rel="preload" as="image" href="assets/earth.jpg">
 </head>
 <body>
 <header class="mast">
@@ -15,6 +15,7 @@
 <main class="layout" aria-label="旅行地球">
 <div id="stage" class="stage">
 <canvas id="earth" aria-hidden="true"></canvas><canvas id="pins" tabindex="0" aria-label="互动地球。方向键旋转，加减键缩放，回车查看当前景点或放大后的周边景点。"></canvas>
+<span id="pinHover" class="pin-hover" aria-hidden="true" hidden></span>
 <div id="spotBeacon" class="spot-beacon" aria-hidden="true" hidden></div>
 <button id="spotCard" class="spot-card" hidden><span class="spot-image"></span><strong></strong><small></small></button>
 <div id="mapTip" role="tooltip" hidden><strong></strong><small></small></div>
@@ -64,4 +65,4 @@
 <dialog id="drawer" aria-labelledby="drawerTitle"><div class="drawer-inner"><header><h2 id="drawerTitle">地点目录</h2><button id="close" aria-label="关闭目录">×</button></header>
 <label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="搜索地点、国家或兴趣" aria-label="搜索地点、国家或兴趣"></label>
 <p id="resultCount" aria-live="polite"></p><div id="results"></div></div></dialog>
-<script type="module" src="app.js?v=discovery5"></script></body></html>
+<script type="module" src="app.js?v=quiet-pins6"></script></body></html>

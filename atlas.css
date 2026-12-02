@@ -162,11 +162,12 @@ dialog::backdrop{background:#03090cbe;backdrop-filter:blur(4px)}
 #fullCollection{font-size:12px;margin-left:auto;color:#c4cfdd}.card-links #morePhotos{flex:none}
 
 /* Only the place in focus carries a pulse and a photograph. */
+.pin-hover{position:absolute;left:-6px;top:-6px;width:12px;height:12px;pointer-events:none;border-radius:50%;border:1px solid #fff3d5d9;box-shadow:0 0 4px #32312d65}
 .spot-beacon{position:absolute;top:0;left:0;width:0;height:0;pointer-events:none;z-index:1}
 .spot-beacon::before,.spot-beacon::after{content:"";position:absolute;border-radius:50%;pointer-events:none}
-.spot-beacon::before{inset:-5px;width:10px;height:10px;background:radial-gradient(circle,#fffdf0 0 24%,#fff0bd 28% 40%,#dfa554 53%,#493720 76%,transparent 84%);box-shadow:0 0 9px 3px #ffcf7996,0 0 19px 6px #ffbb563d}
-.spot-beacon::after{top:-7px;left:-7px;width:14px;height:14px;border:1px solid #ffdd9c;box-sizing:border-box;animation:spot-ripple 2.7s ease-out infinite}
-@keyframes spot-ripple{0%{transform:scale(.65);opacity:0}18%{opacity:.92}85%,100%{transform:scale(2.25);opacity:0}}
+.spot-beacon::before{inset:-5px;width:10px;height:10px;background:radial-gradient(circle,#fffdf0 0 24%,#fff0bd 28% 40%,#dfa554 53%,#493720 76%,transparent 84%);box-shadow:0 0 7px 2px #ffcf7980,0 0 16px 4px #ffbb5638}
+.spot-beacon::after{top:-7px;left:-7px;width:14px;height:14px;border:1px solid #ffdd9c;box-sizing:border-box;animation:spot-ripple 3.3s ease-out infinite}
+@keyframes spot-ripple{0%{transform:scale(.65);opacity:0}20%{opacity:.72}88%,100%{transform:scale(1.95);opacity:0}}
 .spot-card{touch-action:none;position:absolute;top:0;left:0;z-index:1;width:124px;padding:3px 3px 6px;text-align:left;overflow:hidden;border:1px solid #f4dfb694;border-radius:12px;color:#fff9ed;background:#14202aed;box-shadow:0 3px 14px #03081174,0 0 0 2px #0c172233;line-height:1.25}
 .spot-card:hover,.spot-card:focus-visible{border-color:#fff1d2;background:#172732}
 .spot-image{display:block;overflow:hidden;border-radius:8px 8px 3px 3px;aspect-ratio:1.85;background:#263541}
