@@ -162,7 +162,7 @@ dialog::backdrop{background:#03090cbe;backdrop-filter:blur(4px)}
 #fullCollection{font-size:12px;margin-left:auto;color:#c4cfdd}.card-links #morePhotos{flex:none}
 
 /* Only the place in focus carries a pulse and a photograph. */
-.pin-hover{position:absolute;left:-6px;top:-6px;width:12px;height:12px;pointer-events:none;border-radius:50%;border:1px solid #fff3d5d9;box-shadow:0 0 4px #32312d65}
+.pin-hover{position:absolute;left:-9px;top:-9px;width:18px;height:18px;pointer-events:none;border-radius:50%;background:radial-gradient(circle,#e3f3ff 0 1.5px,#c5e4ff80 2.1px,#a7d3ff24 4.6px,transparent 8.5px)}
 .spot-beacon{position:absolute;top:0;left:0;width:0;height:0;pointer-events:none;z-index:1}
 .spot-beacon::before,.spot-beacon::after{content:"";position:absolute;border-radius:50%;pointer-events:none}
 .spot-beacon::before{inset:-5px;width:10px;height:10px;background:radial-gradient(circle,#fffdf0 0 24%,#fff0bd 28% 40%,#dfa554 53%,#493720 76%,transparent 84%);box-shadow:0 0 7px 2px #ffcf7980,0 0 16px 4px #ffbb5638}
