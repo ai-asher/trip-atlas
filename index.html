@@ -5,7 +5,7 @@
 <meta name="theme-color" content="#060b15"><meta name="description" content="转动旅行地球，抽出你的下一站。">
 <link rel="icon" type="image/png" href="assets/orbit.png">
 <title>下一站去哪？ · Trip Atlas</title>
-<link rel="stylesheet" href="atlas.css?v=ice-pins7"><link rel="preload" as="image" href="assets/earth-atmosphere.webp"><link rel="preload" as="image" href="assets/earth.jpg">
+<link rel="stylesheet" href="atlas.css?v=halo1"><link rel="preload" as="image" href="assets/earth-atmosphere.webp"><link rel="preload" as="image" href="assets/earth.jpg">
 </head>
 <body>
 <header class="mast">
@@ -32,13 +32,16 @@
 </div>
 </main>
 <dialog id="filterPanel" aria-labelledby="filterTitle"><div class="panel-inner">
-<header class="panel-head"><h2 id="filterTitle">按兴趣筛选</h2><button class="dismiss" aria-label="关闭筛选" data-dismiss>×</button></header>
-<div id="filters" role="group" aria-label="按兴趣筛选"></div><output id="poolCount" aria-live="polite"></output>
+<header class="panel-head"><h2 id="filterTitle">筛选目的地</h2><button class="dismiss" aria-label="关闭筛选" data-dismiss>×</button></header>
+<fieldset><legend>旅行范围</legend><div id="scopeFilters"></div><p id="areaNote" hidden>上海、苏州、杭州、嘉兴、湖州、无锡</p></fieldset>
+<fieldset><legend>旅行兴趣</legend><div id="filters"></div></fieldset>
+<div class="filter-footer"><button id="globalMatches" hidden></button><div class="filter-summary"><output id="poolCount" aria-live="polite"></output><button id="clearFilters">重置</button></div>
+<button id="applyFilters" class="draw">应用筛选</button></div>
 </div></dialog>
 <dialog id="toolsPanel" aria-labelledby="toolsTitle"><div class="panel-inner">
 <header class="panel-head"><h2 id="toolsTitle">地图工具</h2><button class="dismiss" aria-label="关闭地图工具" data-dismiss>×</button></header>
 <div class="map-tools"><button id="zoomOut" aria-label="缩小"><b aria-hidden="true">−</b>缩小</button><button id="zoomIn" aria-label="放大"><b aria-hidden="true">＋</b>放大</button><button id="reset" aria-label="回到初始视角"><b aria-hidden="true">⌖</b>初始视角</button></div>
-<details class="sources"><summary>影像与资料来源</summary><div><a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">星空全景 · CC BY 4.0（裁切、旋转、调暗）</a><a href="https://www.naturalearthdata.com/" target="_blank" rel="noreferrer">地名 · Natural Earth</a><a href="https://data.unesco.org/explore/dataset/whc001/" target="_blank" rel="noreferrer">遗产资料 · UNESCO</a><a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noreferrer">资料摘编 · CC BY-SA 4.0</a><a href="https://github.com/cvdfoundation/google-landmark" target="_blank" rel="noreferrer">部分照片索引 · Google Landmarks v2</a><a href="https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/base-topography/" target="_blank" rel="noreferrer">地表与云层 · NASA Blue Marble</a><a href="https://science.nasa.gov/earth/earth-observatory/earth-at-night/maps/" target="_blank" rel="noreferrer">夜间灯光 · NASA Black Marble</a></div></details>
+<details class="sources"><summary>影像与资料来源</summary><div><a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">星空全景 · CC BY 4.0（裁切、旋转、调暗）</a><a href="https://www.naturalearthdata.com/" target="_blank" rel="noreferrer">国界与地名 · Natural Earth</a><a href="https://data.unesco.org/explore/dataset/whc001/" target="_blank" rel="noreferrer">遗产资料 · UNESCO</a><a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noreferrer">资料摘编 · CC BY-SA 4.0</a><a href="https://github.com/cvdfoundation/google-landmark" target="_blank" rel="noreferrer">部分照片索引 · Google Landmarks v2</a><a href="https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/base-topography/" target="_blank" rel="noreferrer">地表与云层 · NASA Blue Marble</a><a href="https://science.nasa.gov/earth/earth-observatory/earth-at-night/maps/" target="_blank" rel="noreferrer">夜间灯光 · NASA Black Marble</a></div></details>
 </div></dialog>
 <dialog id="resultSheet" aria-labelledby="placeName"><div class="sheet-inner">
 <header><span>目的地</span><button id="closeSheet" aria-label="收起目的地">收起</button></header>
@@ -56,13 +59,13 @@
 <div class="card-links"><a id="photoCredit" target="_blank" rel="noreferrer"></a><a id="license" target="_blank" rel="noreferrer"></a><a id="morePhotos" hidden target="_blank" rel="noreferrer">更多景点照 ↗</a><a id="wiki" target="_blank" rel="noreferrer">地点资料</a></div>
 </div>
 </article>
-<button id="again" class="draw"><span class="dice-face" aria-hidden="true"></span> 再抽一次</button>
+<div class="place-actions"><button id="showOnMap" class="draw" disabled>在地球上看 ↗</button><button id="again"><span class="dice-face" aria-hidden="true"></span> 再抽一次</button></div>
 </div></dialog>
 <dialog id="photoView" aria-labelledby="photoTitle"><div class="lightbox">
 <header><strong id="photoTitle"></strong><button id="closePhoto" aria-label="关闭景点照">关闭 ×</button></header>
 <div class="full-frame" id="fullFrame"><img id="fullPhoto" alt=""><a id="fullFallback" target="_blank" rel="noreferrer" hidden>在原图页面查看照片</a><div class="gallery-controls" id="fullNav" role="group" aria-label="浏览景点照片" hidden><button id="fullPrev" aria-label="上一张照片">‹</button><span id="fullCount" aria-live="polite"></span><button id="fullNext" aria-label="下一张照片">›</button></div></div><span id="fullDescription" hidden></span><div class="full-credits"><a id="fullCredit" target="_blank" rel="noreferrer"></a><a id="fullLicense" target="_blank" rel="noreferrer"></a><a id="fullCollection" hidden target="_blank" rel="noreferrer">浏览来源相册 ↗</a></div>
 </div></dialog>
-<dialog id="drawer" aria-labelledby="drawerTitle"><div class="drawer-inner"><header><h2 id="drawerTitle">地点目录</h2><button id="close" aria-label="关闭目录">×</button></header>
-<label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="搜索地点、国家或兴趣" aria-label="搜索地点、国家或兴趣"></label>
-<p id="resultCount" aria-live="polite"></p><div id="results"></div></div></dialog>
-<script type="module" src="app.js?v=ice-pins7"></script></body></html>
+<dialog id="drawer" aria-labelledby="drawerTitle"><div class="drawer-inner"><header><h2 id="drawerTitle">地点目录</h2><button id="close" aria-label="关闭目录" autofocus>×</button></header>
+<label class="search"><span class="search-icon" aria-hidden="true"></span><input id="search" type="search" placeholder="搜索地点、地区或兴趣" aria-label="搜索地点、地区或兴趣"></label>
+<div class="directory-bar"><p id="resultCount" aria-live="polite"></p><button id="directoryFilters" aria-haspopup="dialog"></button></div><div id="results" tabindex="-1"></div></div></dialog>
+<script type="module" src="app.js?v=countries1"></script></body></html>
