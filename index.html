@@ -5,9 +5,13 @@
 <meta name="theme-color" content="#060b15"><meta name="description" content="转动旅行地球，抽出你的下一站。">
 <link rel="icon" type="image/png" href="assets/orbit.png">
 <title>Trip Atlas · 旅行地球</title>
-<link rel="preload" as="image" href="assets/album-photos/p047-6cdd4eeff.webp">
-<link rel="preload" as="fetch" crossorigin href="albums/landmarks.json?v=interests2">
-<link rel="stylesheet" href="atlas.css?v=voyage1"><link rel="preload" as="image" href="assets/earth-atmosphere.webp"><link rel="preload" as="image" href="assets/earth.jpg">
+<link rel="stylesheet" href="atlas.css?v=a880eba968f6">
+<script type="module" src="app.js?v=bc90a0569272" fetchpriority="high"></script>
+<link rel="preload" as="image" href="assets/album-photos/p047-6cdd4eeff.webp" fetchpriority="high">
+<link rel="preload" as="image" href="assets/earth-preview.webp" fetchpriority="high">
+<link rel="preload" as="image" href="assets/earth-atmosphere-preview.webp" fetchpriority="high">
+<link rel="preload" as="fetch" crossorigin href="assets/country-layer.json">
+<link rel="preload" as="fetch" crossorigin href="assets/destinations.json?v=b0c05fae689c">
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true">
@@ -29,10 +33,10 @@
 <header class="mast">
   <h1 class="brand"><span class="compass" aria-hidden="true"><i></i></span>Trip Atlas</h1>
   <nav aria-label="旅行目录">
-    <button id="catalog" aria-label="地点目录" aria-haspopup="dialog">
+    <button id="catalog" disabled aria-label="地点目录" aria-haspopup="dialog">
       <svg aria-hidden="true"><use href="#i-search"/></svg><span>搜索目的地</span><kbd>/</kbd>
     </button>
-    <button id="saved" aria-label="想去清单" aria-haspopup="dialog">
+    <button id="saved" disabled aria-label="想去清单" aria-haspopup="dialog">
       <svg aria-hidden="true"><use href="#i-heart"/></svg><span>想去清单</span><small id="savedCount" hidden>0</small>
     </button>
     <button id="toolsToggle" aria-label="地图工具和资料" aria-haspopup="dialog" title="地图工具和资料">
@@ -66,11 +70,11 @@
   <section class="deck" aria-label="当前目的地">
     <article class="feature" id="feature">
       <button id="featureOpen" aria-label="查看目的地详情" disabled>
-        <span class="scene" id="scene"></span>
+        <span class="scene" id="scene"><img data-cover="true" src="assets/album-photos/p047-6cdd4eeff.webp" fetchpriority="high" alt=""></span>
         <span class="feature-copy">
-          <span class="feature-region"><svg aria-hidden="true"><use href="#i-pin"/></svg><span id="featureRegion"></span></span>
-          <strong id="featureName"></strong>
-          <span id="featureEnglish" lang="en"></span>
+          <span class="feature-region"><svg aria-hidden="true"><use href="#i-pin"/></svg><span id="featureRegion">瑞士 / 意大利</span></span>
+          <strong id="featureName">马特洪峰</strong>
+          <span id="featureEnglish" lang="en">Matterhorn</span>
         </span>
         <span class="details-link">查看详情 <svg aria-hidden="true"><use href="#i-up"/></svg></span>
       </button>
@@ -126,4 +130,4 @@
 <dialog id="drawer" aria-labelledby="drawerTitle"><div class="drawer-inner"><header><h2 id="drawerTitle">地点目录</h2><button id="close" aria-label="关闭目录" autofocus><svg aria-hidden="true"><use href="#i-close"/></svg></button></header>
 <label class="search"><svg aria-hidden="true"><use href="#i-search"/></svg><input id="search" type="search" placeholder="搜索地点、地区或兴趣" aria-label="搜索地点、地区或兴趣"></label>
 <div class="directory-bar"><p id="resultCount" aria-live="polite"></p><button id="directoryFilters" aria-haspopup="dialog"></button></div><div id="results" tabindex="-1"></div></div></dialog>
-<script type="module" src="app.js?v=voyage1"></script></body></html>
+</body></html>

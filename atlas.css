@@ -24,7 +24,7 @@ body::before,body::after{
   position:fixed;inset:0;content:"";z-index:-1;pointer-events:none;
 }
 body::before{
-  background:url("assets/milky-way-wide.webp") center/cover;
+  background:url("assets/sky-wide.webp") center/cover;
   opacity:.68;filter:saturate(.85);
 }
 body::after{
@@ -137,7 +137,7 @@ kbd{font:13px/20px var(--sans);height:22px;width:22px;margin-left:auto;text-alig
 }
 #featureOpen,.scene,.scene::after,.scene img{position:absolute;inset:0;display:block;width:100%;height:100%}
 #featureOpen{touch-action:pan-y pinch-zoom;text-align:left;outline-offset:-4px;border-radius:inherit}
-.scene{background:radial-gradient(ellipse at top right,#42567680,transparent 72%),url("assets/milky-way-tall.webp") center/cover}
+.scene{background:radial-gradient(ellipse at top right,#42567680,transparent 72%),#121d2e}
 .scene{overflow:hidden;padding:24px;color:var(--mist);font-size:13px}
 .scene[aria-busy=true]::before{
   content:"";position:absolute;top:0;left:0;right:0;height:2px;opacity:0;
@@ -146,7 +146,7 @@ kbd{font:13px/20px var(--sans);height:22px;width:22px;margin-left:auto;text-alig
 }
 @keyframes loading{from{transform:translateX(-100%)}50%{opacity:1}to{transform:translateX(100%)}}
 .scene img{object-fit:cover;object-position:center;animation:appear .36s ease-out;transition:transform .7s}
-.scene img[data-cover=true]{object-position:34% 30%}
+.scene img[data-cover=true]{object-position:34% 30%;animation:none}
 [data-place="landmark-eiffel"] .scene img{object-position:50% 10%}
 .scene::after{
   content:"";background:linear-gradient(180deg,#060d1815,transparent 22%,#080b111a 44%,#080d19c9 72%,#080e19fb 100%);
@@ -331,7 +331,7 @@ legend{color:var(--mist);font-size:13px;padding:0 0 10px}
 }
 @media(orientation:portrait),(max-width:760px) and (min-height:560px){
   :root{--edge:clamp(16px,5vw,42px)}
-  body::before{background-image:url("assets/milky-way-tall.webp")}
+  body::before{background-image:url("assets/sky-tall.webp")}
   body::after{background:linear-gradient(#04091677,transparent 36%,#0308165c 79%,#020712d6)}
   .mast{top:max(13px,env(safe-area-inset-top))}
   .brand{font-size:clamp(25px,6.3vw,34px);gap:10px}
